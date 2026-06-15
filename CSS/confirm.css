@@ -1,0 +1,176 @@
+:root {
+    --primary-blue: #0f365c;   /* Premium Royal Travel Blue */
+    --accent-blue: #0073e6;    /* Vibrant Action Blue */
+    --success-green: #10b981;  /* Secure Success Mint Green */
+    --bg-surface: #ffffff;     /* Pure Clean White */
+    --bg-body: #f1f5f9;        /* Soft Cool Porcelain Grey */
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --border-line: #cbd5e1;
+    --font-stack: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Minimal Header Navigation */
+.navbar-custom {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 0;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.5px;
+    color: var(--primary-blue);
+}
+
+/* 🌟 SUCCESS HEADER COMPONENT PANEL */
+.success-banner-panel {
+    background-color: var(--primary-blue);
+    padding: 3rem 0;
+    color: #ffffff;
+    text-center: center;
+}
+
+.success-icon-badge {
+    background-color: var(--success-green);
+    color: #ffffff;
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.success-banner-panel h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+.success-banner-panel p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* 🌟 SQUARE INFORMATION GRID MATRIX CODE */
+.square-info-block {
+    background: var(--bg-surface);
+    border: 1px solid #e2e8f0;
+    padding: 2rem;
+    margin-top: -2.5rem; /* Elevates block cleanly directly over banner transition */
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(15, 54, 92, 0.06);
+}
+
+.square-grid-matrix {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 1.25rem;
+}
+
+/* Interconnected Square Overview Cells */
+.square-data-card {
+    background: #ffffff;
+    border: 1px solid var(--border-line);
+    padding: 0.85rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 72px;
+    border-radius: 0px !important;
+    position: relative;
+    margin-left: -1px;
+    margin-top: -1px;
+}
+
+/* Segment Percentage Allocations */
+.w-25 { width: 25%; }
+.w-50 { width: 50%; }
+.w-100 { width: 100%; }
+
+.square-meta-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.square-data-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0;
+}
+
+/* Invoice Summary Total Line Placement */
+.confirmation-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-line);
+    border-top: none;
+    padding: 1.25rem 1.5rem;
+    margin-top: -1px;
+}
+
+/* Secondary Action Utility Buttons */
+.btn-square-outline {
+    background: transparent;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.15s ease;
+    border-radius: 0px !important;
+}
+
+.btn-square-outline:hover {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+/* Premium Minimal Footer Section */
+.premium-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 2.5rem 0;
+    font-size: 0.85rem;
+    margin-top: 8rem;
+}
+
+.footer-brand {
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+}
+
+@media (max-width: 991.98px) {
+    .square-data-card {
+        width: 100% !important;
+        margin-left: 0;
+    }
+    .confirmation-total-box {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}

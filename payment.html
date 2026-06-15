@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookly Wood | Secure Payment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="CSS/payment.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top bg-white border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-decoration-none" href="index.html">
+                <span class="brand-text fw-bold text-dark fs-4">Bookly<span class="text-primary">Wood</span></span>
+            </a>
+            <div class="ms-auto" id="navBackContainer">
+                <a href="passenger.html" class="text-decoration-none text-muted small fw-semibold"><i class="fa-solid fa-arrow-left me-1"></i> Back to passenger info</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="checkout-steps-strip bg-dark text-white py-3 mb-5">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="step-node active fw-medium" id="stepIndicatorStrip">
+                    <span class="badge bg-primary me-2">1</span> Secure Checkout Payment
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5" id="primaryCheckoutContainer">
+        
+        <div id="paymentLoadingSpinner" class="d-none text-center py-5">
+            <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;"></div>
+            <h4 class="fw-bold text-dark mt-3">Verifying Transaction Credentials...</h4>
+            <p class="text-muted small">Communicating through authorized global payment gateways nodes.</p>
+        </div>
+
+        <div id="paymentFormWorkspace">
+            <form id="securePaymentForm">
+                <div class="row g-4">
+                    
+                    <div class="col-lg-8">
+                        <div class="square-form-block bg-white p-4 border rounded shadow-sm">
+                            <div class="checkout-section-header d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                                <h4 class="checkout-section-title fw-bold mb-0 text-dark"><i class="fa-solid fa-shield-halved text-success me-2"></i>Credit or Debit Card</h4>
+                                <div class="d-flex gap-2 text-muted fs-4">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard"></i>
+                                    <i class="fa-brands fa-cc-amex"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold text-muted" for="cardName">Cardholder Name</label>
+                                    <input type="text" id="cardName" class="form-control" placeholder="Enter name as displayed on card" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold text-muted" for="cardNumber">Card Number</label>
+                                    <input type="text" id="cardNumber" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                                </div>
+                                
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-semibold text-muted" for="cardExpiry">Expiry Date</label>
+                                    <input type="text" id="cardExpiry" class="form-control" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-semibold text-muted" for="cardCVV">CVV / CVC</label>
+                                    <input type="password" id="cardCVV" class="form-control" placeholder="000" maxlength="4" required>
+                                </div>
+                                
+                                <div class="col-12 mt-4">
+                                    <div class="p-3 bg-light rounded border border-light d-flex align-items-center gap-2">
+                                        <i class="fa-solid fa-lock text-success fs-5"></i>
+                                        <span class="text-success small fw-semibold" style="font-size: 11px;">
+                                            Your credentials are secure. Payments are encrypted with AES-256 standard layers.
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="col-lg-4">
+                        <div class="summary-sticky-card bg-white p-4 border rounded shadow-sm">
+                            <div class="summary-hotel-header border-bottom pb-3 mb-3">
+                                <h3 class="fw-bold mb-1 text-uppercase tracking-wider text-muted" style="font-size: 0.65rem; letter-spacing: 1px;">Reservation Package</h3>
+                                <span class="d-block fw-bold text-dark fs-5" id="summaryHotelName">Grand Sanctuary Resort</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2 small">
+                                <span class="text-muted">Stay Configuration</span>
+                                <span class="fw-semibold text-dark" id="summaryConfiguration">2 Adults, 1 Room</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2 small">
+                                <span class="text-muted">Primary Guest</span>
+                                <span id="summaryGuestName" class="text-dark fw-semibold">Loading...</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-2 small">
+                                <span class="text-muted">Base Nightly Rate</span>
+                                <span class="text-dark fw-medium" id="summaryBasePrice">₹0.00</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3 small">
+                                <span class="text-muted">Local Taxes & Fees (12%)</span>
+                                <span class="text-dark fw-medium" id="summaryTaxes">₹0.00</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top mb-4">
+                                <span class="fw-bold text-dark">Total Gross Cost</span>
+                                <span id="summaryFinalPrice" class="fs-4 fw-bold text-success">₹0.00</span>
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn-square-pay" style="width: 100%; border: none; padding: 12px; font-weight: bold; cursor: pointer;">
+                                    <i class="fa-solid fa-lock me-1"></i> Authorize Payment
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+    <footer class="premium-footer bg-white border-top py-4 mt-5">
+        <div class="container text-center">
+            <span class="footer-brand fw-bold text-muted">BooklyWood</span>
+            <p class="text-muted small mt-2 mx-auto mb-0" style="max-width: 500px;">
+                Providing refined, authentic, and simplified reservation workflows for premium boutique stays worldwide.
+            </p>
+            <div class="text-muted pt-3 mt-3 border-top small" style="font-size: 11px;">
+                &copy; 2026 BooklyWood Platforms Inc. All verification metrics reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const summaryHotelName = document.getElementById("summaryHotelName");
+            const summaryConfiguration = document.getElementById("summaryConfiguration");
+            const summaryGuestName = document.getElementById("summaryGuestName");
+            const summaryBasePrice = document.getElementById("summaryBasePrice");
+            const summaryTaxes = document.getElementById("summaryTaxes");
+            const summaryFinalPrice = document.getElementById("summaryFinalPrice");
+            const securePaymentForm = document.getElementById("securePaymentForm");
+
+            const paymentFormWorkspace = document.getElementById("paymentFormWorkspace");
+            const paymentLoadingSpinner = document.getElementById("paymentLoadingSpinner");
+
+            // Extract session entries
+            const hotelName = sessionStorage.getItem("selectedHotelName") || "Grand Sanctuary Resort";
+            const totalCostRaw = sessionStorage.getItem("grandTotalCost");
+            const guestTitle = sessionStorage.getItem("passenger_title") || "Mr.";
+            const guestFirst = sessionStorage.getItem("passenger_firstName") || "Narendra";
+            const guestLast = sessionStorage.getItem("passenger_lastName") || "Tarra";
+            
+            const stayConfigText = sessionStorage.getItem("bookingAdultsCount") 
+                ? `${sessionStorage.getItem("bookingAdultsCount")} Adults, ${sessionStorage.getItem("bookingRoomsCount")} Room(s)`
+                : "2 Adults, 1 Room";
+
+            const grandTotal = totalCostRaw ? parseFloat(totalCostRaw) : 5000;
+            const basePrice = Math.round(grandTotal / 1.12); 
+            const calculatedTax = grandTotal - basePrice;
+
+            if (summaryHotelName) summaryHotelName.innerText = hotelName;
+            if (summaryConfiguration) summaryConfiguration.innerText = stayConfigText;
+            if (summaryGuestName) summaryGuestName.innerText = `${guestTitle.toUpperCase()}. ${guestFirst} ${guestLast}`;
+            if (summaryBasePrice) summaryBasePrice.innerText = `₹${basePrice.toLocaleString('en-IN')}.00`;
+            if (summaryTaxes) summaryTaxes.innerText = `₹${calculatedTax.toLocaleString('en-IN')}.00`;
+            if (summaryFinalPrice) summaryFinalPrice.innerText = `₹${grandTotal.toLocaleString('en-IN')}.00`;
+
+            // Field Format Formatting Masks
+            const cardNumberInput = document.getElementById("cardNumber");
+            if (cardNumberInput) {
+                cardNumberInput.addEventListener("input", function(e) {
+                    let text = e.target.value.replace(/\D/g, '').substring(0, 16);
+                    let separated = text.match(/.{1,4}/g);
+                    e.target.value = separated ? separated.join(' ') : text;
+                });
+            }
+
+            const cardExpiryInput = document.getElementById("cardExpiry");
+            if (cardExpiryInput) {
+                cardExpiryInput.addEventListener("input", function(e) {
+                    let text = e.target.value.replace(/\D/g, '').substring(0, 4);
+                    if (text.length > 2) {
+                        e.target.value = text.substring(0, 2) + '/' + text.substring(2);
+                    } else {
+                        e.target.value = text;
+                    }
+                });
+            }
+
+            // Redirect engine integration point on payment completion
+            if (securePaymentForm) {
+                securePaymentForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+
+                    const generatedBookingId = "BKW" + Math.floor(100000 + Math.random() * 900000);
+
+                    paymentFormWorkspace.classList.add("d-none");
+                    paymentLoadingSpinner.classList.remove("d-none");
+
+                    // Stash generated booking ID for the next page to read
+                    sessionStorage.setItem("confirmedBookingId", generatedBookingId);
+
+                    setTimeout(() => {
+                        // Forward parameters over to the external, separate file context cleanly
+                        window.location.href = "confirmation.html";
+                    }, 2200);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

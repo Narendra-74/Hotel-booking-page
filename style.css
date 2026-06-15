@@ -1,0 +1,289 @@
+:root {
+    --primary-blue: #0f365c;   /* Premium Royal Travel Blue */
+    --accent-blue: #0073e6;    /* Vibrant Blue for Interactive Elements */
+    --bg-surface: #ffffff;     /* Pure Clean White */
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-line: #cbd5e1;
+    --font-stack: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: #f8fafc;
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Minimal Navigation Bar */
+.navbar-custom {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.6rem 0;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+    color: var(--primary-blue);
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--text-dark) !important;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem !important;
+    transition: all 0.2s ease;
+}
+
+.nav-link.active, .nav-link:hover {
+    background: #f1f5f9;
+}
+
+/* Compact Split Matrix Panel Dashboard */
+.matrix-container {
+    background: var(--bg-surface);
+    border: 1px solid #e2e8f0;
+    margin-top: 2rem;
+    padding: 0;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(15, 54, 92, 0.04);
+}
+
+.matrix-hero-block {
+    background-color: var(--primary-blue);
+    padding: 2rem;
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff !important;
+}
+
+.matrix-hero-block h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.matrix-hero-block p {
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+.matrix-form-block {
+    width: 65%;
+    padding: 1.5rem 2rem;
+    background-color: var(--bg-surface);
+}
+
+.square-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.square-field-card {
+    background: #ffffff;
+    border: 1px solid var(--border-line);
+    padding: 0.6rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 64px;
+    border-radius: 0px !important;
+    position: relative;
+    transition: all 0.2s ease;
+    cursor: text;
+}
+
+.square-field-card:hover {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+}
+
+.square-field-card:focus-within {
+    border-color: var(--accent-blue);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 115, 230, 0.08);
+    z-index: 2;
+}
+
+.square-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.square-field-card:focus-within .square-label {
+    color: var(--accent-blue);
+}
+
+.square-input {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    outline: none !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    width: 100%;
+    border-radius: 0px !important;
+}
+
+.submit-wrapper {
+    grid-column: span 2;
+    margin-top: 0.25rem;
+}
+
+.btn-matrix-search {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 0px !important;
+    transition: background 0.2s ease;
+}
+
+.btn-matrix-search:hover {
+    background-color: #005bc1;
+    color: #ffffff;
+}
+
+/* Horizontal Filtering Strip */
+.filter-strip {
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.85rem 0;
+    background: var(--bg-surface);
+}
+
+.strip-select {
+    border: 1px solid var(--border-line);
+    background-color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    color: var(--text-dark);
+    border-radius: 0px !important;
+}
+
+.custom-range-slider {
+    width: 140px;
+}
+
+.btn-clear-minimal {
+    background: none;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ef4444;
+}
+
+.btn-clear-minimal:disabled {
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+.hotel-card-core {
+    background: #ffffff;
+    border-radius: 0px !important;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+/* 🌟 BRAND NEW: Value Proposition Section CSS */
+.features-section {
+    padding: 4rem 0 2rem 0;
+}
+
+.features-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.feature-square-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    height: 100%;
+    border-radius: 4px; /* Matches your square formatting guidelines */
+    transition: box-shadow 0.2s ease;
+}
+
+.feature-square-card:hover {
+    box-shadow: 0 6px 16px rgba(15, 54, 92, 0.05);
+}
+
+.feature-icon-box {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.feature-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.feature-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* Clean Compact Footer */
+.premium-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 2rem 0;
+    font-size: 0.85rem;
+}
+
+ .footer-brand {
+    font-weight: 700;
+    color: var(primary);
+    font-size: 1.1rem;
+} 
+
+@media (max-width: 991.98px) {
+    .matrix-container { flex-direction: column; }
+    .matrix-hero-block, .matrix-form-block { width: 100%; }
+    .matrix-hero-block { padding: 2rem; }
+    .matrix-form-block { padding: 1.25rem; }
+    .square-grid-container { grid-template-columns: 1fr; }
+    .submit-wrapper { grid-column: span 1; }
+}

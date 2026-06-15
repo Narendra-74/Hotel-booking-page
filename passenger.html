@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookly Wood | Passenger Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="CSS/passenger.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="brand-text">BooklyWood</span>
+            </a>
+            <div class="ms-auto">
+                <a href="index.html" class="text-decoration-none text-muted small fw-semibold"><i class="fa-solid fa-arrow-left me-1"></i> Return to search</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="checkout-steps-strip">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="step-node active">Guest Details</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <form id="passengerDetailsForm">
+            <div class="row g-4">
+                
+                <div class="col-lg-8">
+                    <div class="square-form-block">
+                        <div class="checkout-section-header">
+                            <h2 class="checkout-section-title">Primary Guest Details</h2>
+                            <span class="badge text-bg-dark text-uppercase rounded-0 px-2 py-1" style="font-size: 9px; letter-spacing: 0.5px;">Adult 1</span>
+                        </div>
+                        
+                        <div class="square-grid-matrix">
+                            <div class="square-field-card w-20">
+                                <label class="square-label" for="titleSelect">Title</label>
+                                <select id="titleSelect" class="square-input form-select border-0 p-0 shadow-none text-dark fw-bold">
+                                    <option value="mr">Mr.</option>
+                                    <option value="mrs">Mrs.</option>
+                                    <option value="ms">Ms.</option>
+                                </select>
+                            </div>
+                            
+                            <div class="square-field-card w-40">
+                                <label class="square-label" for="firstName">Given First Name</label>
+                                <input type="text" id="firstName" class="search-input square-input" placeholder="First Name" required>
+                            </div>
+                            
+                            <div class="square-field-card w-40">
+                                <label class="square-label" for="lastName">Last Name / Surname</label>
+                                <input type="text" id="lastName" class="search-input square-input" placeholder="Last Name" required>
+                            </div>
+                            
+                            <div class="square-field-card w-50">
+                                <label class="square-label" for="dobDate">Date of Birth</label>
+                                <input type="date" id="dobDate" class="search-input square-input" required>
+                            </div>
+
+                            <div class="square-field-card w-50">
+                                <label class="square-label" for="genderSelect">Gender</label>
+                                <select id="genderSelect" class="square-input form-select border-0 p-0 shadow-none text-dark fw-bold">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="square-form-block">
+                        <div class="checkout-section-header">
+                            <h2 class="checkout-section-title">Contact Information</h2>
+                        </div>
+                        
+                        <div class="square-grid-matrix">
+                            <div class="square-field-card w-50">
+                                <label class="square-label" for="contactEmail">Email Address</label>
+                                <input type="email" id="contactEmail" class="search-input square-input" placeholder="name@gmail.com" required>
+                            </div>
+                            
+                            <div class="square-field-card w-50">
+                                <label class="square-label" for="contactPhone">Mobile Phone Number</label>
+                                <input type="tel" id="contactPhone" class="search-input square-input" placeholder="+91" required>
+                            </div>
+                            
+                            <div class="square-field-card w-100" style="height: 48px; background-color: #f8fafc; border-color: var(--border-line);">
+                                <span class="text-muted small" style="font-size: 11px;"><i class="fa-solid fa-circle-info text-primary me-1"></i> Check-in notification tickets and booking receipts are dispatched directly to these configuration points.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="col-lg-4">
+                    <div class="summary-sticky-card">
+                        <div class="summary-hotel-header">
+                            <h3 class="fw-bold mb-1 text-uppercase tracking-wider text-muted" style="font-size: 0.65rem; letter-spacing: 1px;">Selected Property</h3>
+                            <span class="d-block fw-bold text-dark fs-5" id="summaryHotelName">Grand Sanctuary Resort</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span class="text-muted">Stay Configuration</span>
+                            <span class="fw-semibold text-dark" id="summaryConfiguration">2 Adults, 1 Room</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span class="text-muted">Base Nightly Rate</span>
+                            <span class="text-dark" id="summaryBasePrice">₹0.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span class="text-muted">Local Taxes & Fees (12%)</span>
+                            <span class="text-dark" id="summaryTaxes">₹0.00</span>
+                        </div>
+
+                        <div class="summary-total-row">
+                            <span>Total Gross Cost</span>
+                            <span id="summaryFinalPrice">₹0.00</span>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn-square-primary" style="width: 100%; border: none; padding: 12px; font-weight: bold; cursor: pointer;">
+                                Proceed to Payment <i class="fa-solid fa-arrow-right ms-1" style="font-size: 11px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </form>
+    </main>
+
+    <footer class="premium-footer">
+        <div class="container text-center">
+            <span class="footer-brand">BooklyWood</span>
+            <p class="text-muted mt-2 mx-auto" style="max-width: 500px;">
+                Providing refined, authentic, and simplified reservation workflows for premium boutique stays worldwide.
+            </p>
+            <div class="text-muted pt-3 mt-3 border-top small" style="border-color: #e2e8f0 !important;">
+                &copy; 2026 BooklyWood Platforms Inc. All verification metrics reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Target elements inside the template layout
+            const summaryHotelName = document.getElementById("summaryHotelName");
+            const summaryConfiguration = document.getElementById("summaryConfiguration");
+            const summaryBasePrice = document.getElementById("summaryBasePrice");
+            const summaryTaxes = document.getElementById("summaryTaxes");
+            const summaryFinalPrice = document.getElementById("summaryFinalPrice");
+            const passengerDetailsForm = document.getElementById("passengerDetailsForm");
+
+            // Extract values stashed during user details checkout from index page session variables
+            const hotelName = sessionStorage.getItem("selectedHotelName");
+            const basePriceRaw = sessionStorage.getItem("selectedHotelPrice");
+            const adultsCount = sessionStorage.getItem("bookingAdultsCount") || "2";
+            const roomsCount = sessionStorage.getItem("bookingRoomsCount") || "1";
+
+            // Fallback evaluation rules if page is parsed without state data parameters
+            if (!hotelName || !basePriceRaw) {
+                console.warn("No active booking session token found.");
+                return;
+            }
+
+            const basePrice = parseFloat(basePriceRaw) || 0;
+            const calculatedTax = Math.round(basePrice * 0.12); // Standard 12% calculation matrix
+            const grandTotal = basePrice + calculatedTax;
+
+            // Render details inside the checkout side matrix layout
+            if (summaryHotelName) summaryHotelName.innerText = hotelName;
+            if (summaryConfiguration) summaryConfiguration.innerText = `${adultsCount} Adults, ${roomsCount} ${parseInt(roomsCount) === 1 ? 'Room' : 'Rooms'}`;
+            if (summaryBasePrice) summaryBasePrice.innerText = `₹${basePrice.toLocaleString('en-IN')}.00`;
+            if (summaryTaxes) summaryTaxes.innerText = `₹${calculatedTax.toLocaleString('en-IN')}.00`;
+            if (summaryFinalPrice) summaryFinalPrice.innerText = `₹${grandTotal.toLocaleString('en-IN')}.00`;
+
+            // Form Submit Interceptor Route
+            if (passengerDetailsForm) {
+                passengerDetailsForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    
+                    // Package up passenger properties to pass to payment page safely
+                    const passengerData = {
+                        title: document.getElementById("titleSelect").value,
+                        firstName: document.getElementById("firstName").value.trim(),
+                        lastName: document.getElementById("lastName").value.trim(),
+                        dob: document.getElementById("dobDate").value,
+                        gender: document.getElementById("genderSelect").value,
+                        email: document.getElementById("contactEmail").value.trim(),
+                        phone: document.getElementById("contactPhone").value.trim(),
+                        hotel: hotelName,
+                        totalPaid: grandTotal,
+                        taxes: calculatedTax,
+                        baseRate: basePrice,
+                        stayConfig: `${adultsCount} Adults, ${roomsCount} Room(s)`
+                    };
+
+                    // Save customer details into session storage configuration mapping
+                    sessionStorage.setItem("passenger_title", passengerData.title);
+                    sessionStorage.setItem("passenger_firstName", passengerData.firstName);
+                    sessionStorage.setItem("passenger_lastName", passengerData.lastName);
+                    sessionStorage.setItem("passenger_email", passengerData.email);
+                    sessionStorage.setItem("passenger_phone", passengerData.phone);
+                    sessionStorage.setItem("grandTotalCost", passengerData.totalPaid);
+
+                    console.log("Booking context stashed. Redirecting to billing module gateway...", passengerData);
+                    
+                    // Redirect seamlessly to your separate payment workspace file
+                    window.location.href = "payment.html";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

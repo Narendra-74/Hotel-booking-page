@@ -1,0 +1,251 @@
+:root {
+    --primary-blue: #0f365c;   /* Premium Royal Travel Blue */
+    --accent-blue: #0073e6;    /* Vibrant Action Blue */
+    --bg-surface: #ffffff;     /* Pure Clean White */
+    --bg-body: #f1f5f9;        /* Soft Cool Porcelain Grey */
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --border-line: #cbd5e1;
+    --font-stack: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Minimal Header Navigation */
+.navbar-custom {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 0;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.5px;
+    color: var(--primary-blue);
+}
+
+/* Steps Progress Tracker Ribbon */
+.checkout-steps-strip {
+    background-color: var(--primary-blue);
+    padding: 1.25rem 0;
+    color: #ffffff;
+}
+
+.step-node {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-node.active {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.step-number {
+    background: rgba(255, 255, 255, 0.1);
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.step-node.active .step-number {
+    background: var(--accent-blue);
+}
+
+.step-divider {
+    color: #475569;
+    font-size: 0.75rem;
+}
+
+/* Master Form Framework Layout */
+.checkout-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--primary-blue);
+    margin-bottom: 1.5rem;
+}
+
+.checkout-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 0;
+}
+
+/* 🌟 MAXIMUM SPACE COVERAGE MATRIX FORM BLOCKS */
+.square-form-block {
+    background: var(--bg-surface);
+    border: 1px solid #e2e8f0;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(15, 54, 92, 0.02);
+}
+
+/* Seamless Grid Matrix Setup (No wasted spaces) */
+.square-grid-matrix {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* 🌟 ARCHITECTURAL CONTAINER COMPONENT LINKAGE */
+.square-field-card {
+    background: #ffffff;
+    border: 1px solid var(--border-line);
+    padding: 0.75rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 68px;
+    border-radius: 0px !important;
+    position: relative;
+    margin-left: -1px;
+    margin-top: -1px;
+    transition: all 0.2s ease;
+}
+
+/* Define explicit grid spacing models for seamless matrix layouts */
+.w-20  { width: 20%; }
+.w-30  { width: 30%; }
+.w-40  { width: 40%; }
+.w-50  { width: 50%; }
+.w-60  { width: 60%; }
+.w-70  { width: 70%; }
+.w-80  { width: 80%; }
+.w-100 { width: 100%; }
+
+/* Micro UX Hover & Light Active Indicators */
+.square-field-card:hover {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+    z-index: 2;
+}
+
+.square-field-card:focus-within {
+    border-color: var(--accent-blue);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 115, 230, 0.08);
+    z-index: 3;
+}
+
+.square-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.square-field-card:focus-within .square-label {
+    color: var(--accent-blue);
+}
+
+.square-input {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    outline: none !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    width: 100%;
+    border-radius: 0px !important;
+}
+
+.square-input::placeholder {
+    color: #cbd5e1;
+}
+
+/* Luxury Invoice Summary Sidebar */
+.summary-sticky-card {
+    background: var(--bg-surface);
+    border: 1px solid #e2e8f0;
+    padding: 2rem;
+    position: sticky;
+    top: 5rem;
+    box-shadow: 0 4px 12px rgba(15, 54, 92, 0.02);
+}
+
+.summary-hotel-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 0.85rem;
+}
+
+.summary-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-top: 1px dashed var(--border-line);
+    padding-top: 1rem;
+    margin-top: 1rem;
+    color: var(--primary-blue);
+}
+
+/* Sharp Action Workflow Buttons */
+.btn-square-primary {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    padding: 0.9rem 1.5rem;
+    width: 100%;
+    transition: background 0.15s ease;
+    border-radius: 0px !important;
+}
+
+.btn-square-primary:hover {
+    background-color: #005bc1;
+    color: #ffffff;
+}
+
+/* Minimal Premium Footer Section */
+.premium-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding: 2.5rem 0;
+    font-size: 0.85rem;
+    margin-top: 8rem;
+}
+
+.footer-brand {
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 1.1rem;
+}
+
+/* Comprehensive Responsive Override Configurations */
+@media (max-width: 991.98px) {
+    .square-field-card {
+        width: 100% !important;
+        margin-left: 0;
+    }
+}

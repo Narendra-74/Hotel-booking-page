@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookly Wood | Matrix Stay Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="brand-icon me-2">
+                    <i class="fa-solid fa-hotel"></i>
+                </div>
+                <span class="brand-text">BooklyWood</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="#">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Support</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container">
+        <div class="matrix-container">
+            
+            <div class="matrix-hero-block">
+                <h1>Find Your Next Sanctuary</h1>
+                <p>Discover properties, luxury boutique hotels, and spacious spaces worldwide.</p>
+            </div>
+            
+            <div class="matrix-form-block">
+                <form id="hotelSearchForm">
+                    <div class="square-grid-container">
+                        
+                        <div class="square-field-card">
+                            <label class="square-label" for="destination">Destination</label>
+                            <input type="text" id="destination" class="square-input" placeholder="City Name" required>
+                        </div>
+                        
+                        <div class="square-field-card">
+                            <label class="square-label" for="guestsRooms">Guests</label>
+                            <select id="guestsRooms" class="square-input form-select border-0 p-0 text-dark shadow-none">
+                                <option value="1-1">1 Adult, 1 Room</option>
+                                <option value="2-1" >2 Adults, 1 Room</option>
+                                <option value="4-2">4 Guests, 2 Rooms</option>
+                            </select>
+                        </div>
+                        
+                        <div class="square-field-card">
+                            <label class="square-label" for="checkInDate">Check In</label>
+                            <input type="date" id="checkInDate" class="square-input" required>
+                        </div>
+                        
+                        <div class="square-field-card">
+                            <label class="square-label" for="checkOutDate">Check Out</label>
+                            <input type="date" id="checkOutDate" class="square-input" required>
+                        </div>
+                        
+                        <div class="submit-wrapper">
+                            <button type="submit" class="btn-matrix-search">
+                                <i class="fa-solid fa-magnifying-glass"></i> Search Stays
+                                 
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </header>
+
+    <section class="filter-strip my-4">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-4">
+                
+                <div>
+                    <h5 class="fw-bold text-dark mb-0" id="resultsCount">Let's find somewhere to stay</h5>
+                    <span class="badge text-bg-dark px-3 py-2 d-none" id="locationBadge" style="border-radius: 0px;"></span>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-4">
+                    
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small text-muted fw-bold text-uppercase tracking-wider" style="font-size: 11px;">Sort</span>
+                        <select id="sortSelect" class="form-select strip-select" disabled>
+                            <option value="default">Recommended Match</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating-desc">Rating: Highest First</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="text-nowrap">
+                            <span class="small text-muted d-block fw-bold text-uppercase tracking-wider" style="font-size: 9px; line-height: 1;">Max Price</span>
+                            <span id="priceRangeCurrent" class="fw-bold text-primary small">₹5,000</span>
+                        </div>
+                        <input type="range" class="form-range custom-range-slider" id="priceRangeSlider" min="0" max="5000" step="50" disabled>
+                    </div>
+
+                    <div id="amenitiesContainer" class="d-flex align-items-center gap-2 small text-muted"></div>
+
+                    <button id="clearFiltersBtn" class="btn-clear-minimal" disabled>Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container my-4">
+        <div id="statusMessageAlertContainer"></div>
+        <div id="hotelListingGrid" class="row g-4"></div>
+    </main>
+
+    <section class="container features-section">
+        <h2 class="features-title">Why BooklyWood?</h2>
+        <div class="row g-3">
+            
+            <div class="col-12 col-md-3">
+                <div class="feature-square-card">
+                    <div class="feature-icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2907/2907150.png" alt="Pay at property">
+                    </div>
+                    <div class="feature-heading">Book now, pay at the property</div>
+                    <div class="feature-desc">FREE cancellation on most rooms</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <div class="feature-square-card">
+                    <div class="feature-icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/11524/11524270.png" alt="Reviews">
+                    </div>
+                    <div class="feature-heading">300M+ reviews from fellow travelers</div>
+                    <div class="feature-desc">Get trusted information from guests like you</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <div class="feature-square-card">
+                    <div class="feature-icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/814/814421.png" alt="Global coverage">
+                    </div>
+                    <div class="feature-heading">2+ million properties worldwide</div>
+                    <div class="feature-desc">Hotels, guest houses, apartments, and more...</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <div class="feature-square-card">
+                    <div class="feature-icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/9385/9385286.png" alt="Support">
+                    </div>
+                    <div class="feature-heading">Trusted 24/7 customer service you can rely on</div>
+                    <div class="feature-desc">We're always here to help</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="modal fade" id="hotelDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0" style="border-radius: 0px;">
+                <div class="modal-header border-0 bg-dark text-white p-4">
+                    <h5 class="modal-title fw-bold" id="modalHotelTitle">Stay Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0" id="modalMainBodyContent"></div>
+                <div class="modal-footer border-0 bg-light p-4 d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted d-block text-uppercase tracking-wider fw-semibold" style="font-size: 0.65rem;">Grand Base Estimated Pricing</small>
+                        <span class="fs-4 fw-bold text-success" id="modalFinalFooterPrice">₹0.00</span>
+                    </div>
+                    <div id="modalActionButtonContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="premium-footer text-center mt-4";>
+       
+            
+            
+            <div class="text-white fw-normal pt-4  mt-3  bg-primary" style="border-color: #3f81d7 !important;">
+                &copy; 2026 BooklyWood Platforms Inc || All verification metrics reserved.
+            </div>
+        
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/app.js"></script>
+</body>
+</html>
